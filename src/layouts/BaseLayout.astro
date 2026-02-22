@@ -1,0 +1,35 @@
+---
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title} | KJFOX</title>
+  </head>
+  <body class="bg-white text-gray-900 font-sans">
+    <header class="border-b border-gray-200">
+      <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between">
+        <a href="/" class="font-bold text-xl">KJFOX</a>
+        <nav class="space-x-6 text-sm">
+          <a href="/google">Google</a>
+          <a href="/apple">Apple</a>
+          <a href="/windows">Windows</a>
+          <a href="/apps">Apps</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 py-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-gray-200 mt-16">
+      <div class="max-w-4xl mx-auto px-4 py-6 text-sm text-gray-500">
+        © 2025 KJFOX
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getEntryBySlug } from "astro:content";
+
+const { slug } = Astro.params;
+
+const post = await getEntryBySlug("blog", slug);
+
+if (!post) {
+  throw new Error("Post not found");
+}
+
+const { Content } = await post.render();
+---
+
+<BaseLayout title={post.data.title}>
+  <article class="prose max-w-none">
+    <h1>{post.data.title}</h1>
+    <Content />
+  </article>
+</BaseLayout>
