@@ -1,15 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getEntryBySlug } from "astro:content";
+import { getCollection, getEntryBySlug } from "astro:content";
 
-const { slug } = Astro.params;
-
-const post = await getEntryBySlug("blog", slug);
-
-if (!post) {
-  throw new Error("Post not found");
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => data.draft !== true);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
 }
 
+const { post } = Astro.props;
 const { Content } = await post.render();
 ---
 
@@ -19,3 +20,4 @@ const { Content } = await post.render();
     <Content />
   </article>
 </BaseLayout>
+
